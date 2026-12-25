@@ -17,7 +17,7 @@ Shivansh Bagri and Soham Kanaujia started Khetvaani to explore a practical seque
 
 ![The multilingual field note tool with synthetic moisture readings of 62 and 37](docs/demo.png)
 
-Download [field-note.html](https://github.com/shivanshbagri8878-coder/khetvaani/raw/refs/heads/main/demo/field-note.html) and open the file in a browser. It runs locally. Choose English, हिंदी, भोजपुरी or Hinglish. Change either sample reading, add a note and copy the result.
+Download [field-note.html](https://github.com/shivanshbagri/khetvaani/raw/refs/heads/main/demo/field-note.html) and open the file in a browser. It runs locally. Choose English, हिंदी, भोजपुरी or Hinglish. Change either sample reading, add a note and copy the result.
 
 The two starting values, 62 and 37, are illustrative index points. The eastern plot reads 25 points lower. The demo shows a difference and records observations. It cannot determine irrigation needs. No account, live farm data, sensor or AI service is connected.
 
@@ -33,4 +33,4 @@ Typing works offline. Dictation is optional, depends on browser language support
 
 For the complete 12-step story, open [From soil to sale](https://www.khetvaani.in/#journey) and choose **Expand**. The example farm, readings and order illustrate the idea. No commercial service or pricing is implied.
 
-[Read the design decisions and technology stack](docs/ideation.md) · [Shivansh’s GitHub](https://github.com/shivanshbagri8878-coder) · [Company LinkedIn](https://www.linkedin.com/company/khetvaani-technologies/)
+[Read the design decisions and technology stack](docs/ideation.md) · [Shivansh’s GitHub](https://github.com/shivanshbagri) · [Company LinkedIn](https://www.linkedin.com/company/khetvaani-technologies/)
