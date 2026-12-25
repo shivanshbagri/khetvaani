@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes · Khetvaani Technologies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#103f32;font:16px/1.55 system-ui,sans-serif}
+main{width:min(940px,94%);margin:24px auto}header,section,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header{padding:0 0 16px;border-bottom:1px solid #d7e0d5}strong{font-size:21px;letter-spacing:-.6px}
+em{color:#996311;font-style:normal}button,select,input,textarea{font:inherit;border:1px solid #cad4ca;border-radius:9px;padding:9px 12px;background:white;color:inherit}
+button,select{cursor:pointer;font-weight:600}button:hover{background:#fff2ce}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d68818}
+button:disabled{opacity:.6}h1{font:normal clamp(30px,4vw,45px)/1.22 Georgia,serif;margin:10px 0}h2{font-size:19px;margin:0}
+small{display:block;color:#526b60;font-size:14px}section{padding:24px 0 20px}article{background:white;border:1px solid #dce3d9;border-radius:16px;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin:18px 0 12px}.field label{display:block;font-weight:600}.field input{width:94px;font-weight:650;text-align:center}
+.meter{height:11px;border-radius:5px;background:#ebf0e7;margin-top:9px;overflow:hidden}.meter div{background:#23856b;height:100%}#barA{background:#db942a}
+textarea{width:100%;margin:14px 0 7px;resize:vertical;min-height:106px}#summary{background:#063a2e;color:#fffaeb;padding:23px;border-radius:16px;margin:16px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+#summary button{background:#ffd278;color:#153c2d;border:0}#summary button:hover{background:#ffe4aa}#note{white-space:pre-wrap;overflow-wrap:anywhere}footer{font-size:14px;padding:2px 0;color:#526b60}a{color:#176848}
+@media(max-width:680px){.grid,#summary{grid-template-columns:1fr}article,#summary{padding:17px}main{margin-top:13px}section{padding-top:14px}.row{gap:9px}}
+</style>
+<main>
+<header><strong>Khet<em>vaani</em> &nbsp; / &nbsp; Field notes</strong><select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिंदी</option><option value="bho">भोजपुरी</option><option value="mix">Hinglish</option></select></header>
+<section><div><small id="demo"></small><h1 id="title"></h1><small id="intro"></small></div><button id="reset"></button></section>
+<div class="grid">
+<article><h2 id="readings"></h2>
+<div class="field"><div class="row"><label id="west" for="a"></label><input id="a" type="number" min="0" max="100" step="1" required value="62"></div><div class="meter"><div id="barA"></div></div></div>
+<div class="field"><div class="row"><label id="east" for="b"></label><input id="b" type="number" min="0" max="100" step="1" required value="37"></div><div class="meter"><div id="barB"></div></div></div>
+<small id="help"></small></article>
+<article><h2><label for="obs" id="label"></label></h2><textarea id="obs" rows="3" maxlength="500"></textarea><div class="row"><button id="sample"></button><button id="voice" hidden></button></div><small id="privacy"></small></article>
+</div>
+<div id="summary"><div id="note" aria-live="polite"></div><button id="copy"></button></div>
+<footer><span id="msg" role="status"></span><a href="https://www.khetvaani.in/#journey">Khetvaani Technologies ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const text={
+ en:['Concept demo · Sample data','Which rows look different?','Compare two moisture readings and save an observation.','Reset','Moisture index','West plot','East plot','0–100, higher means wetter. Illustrative units.','What did you notice?','Add example','Dictate','Copy note','Both readings match.','Lower reading','Difference','Enter whole numbers from 0 to 100.','Copied','The eastern rows feel drier after the rain.','This device keeps no record after reload.','Voice input may send audio to your browser provider. Continue?','Please type your observation instead.','Select the note above and copy it.'],
+ hi:['अवधारणा · नमूना आँकड़े','किस हिस्से में नमी कम है?','दो हिस्सों की नमी की तुलना करें और अपना नोट बनाएँ।','फिर से','नमी का सूचकांक','पश्चिम का हिस्सा','पूर्व का हिस्सा','0–100, बड़ा अंक ज़्यादा नमी दिखाता है। ये उदाहरण हैं।','आपने क्या देखा?','उदाहरण भरें','बोलें','नोट कॉपी करें','दोनों आँकड़े बराबर हैं।','कम नमी','अंतर','0 से 100 तक की पूर्ण संख्या डालें।','कॉपी हो गया','बारिश के बाद भी पूरब की कतारें सूखी लगीं।','नोट इस पेज तक सीमित है।','आवाज़ ब्राउज़र की सेवा को भेजी जा सकती है। आगे बढ़ें?','कृपया अपना नोट टाइप करें।','ऊपर का नोट चुनकर कॉपी करें।'],
+ bho:['नमूना · उदाहरण के आँकड़ा','कवना ओर नमी कम बा?','दू ओर के नमी मिलाईं आ आपन बात लिखीं।','फेर से','नमी के अंक','पछिम ओर','पूरुब ओर','0–100, बड़ अंक मतलब बेसी नमी। ई उदाहरण ह।','रउआ का देखनी?','उदाहरण भरीं','बोलीं','नोट कॉपी करीं','दूनो अंक बराबर बा।','कम नमी','फरक','0 से 100 तक पूरा अंक भरीं।','कॉपी हो गइल','पानी बरसला के बादो पूरुब ओर के माटी सूखल लागल।','नोट एही पन्ना पर रही।','आवाज ब्राउजर सेवा के भेजल जा सकेला। आगे बढ़ीं?','आपन बात टाइप करीं।','ऊपर के नोट चुन के कॉपी करीं।'],
+ mix:['Demo · Sample data','Kis taraf nami kam hai?','Do readings compare karein aur apna note banayein.','Reset','Nami ka index','Pashchim','Purab','0–100, bada number matlab zyada nami. Ye example hai.','Aapne kya dekha?','Example bharein','Bolein','Note copy karein','Dono readings barabar hain.','Kam nami','Farak','0 se 100 tak poora number daalein.','Copy ho gaya','Baarish ke baad bhi purab ki mitti sookhi lagi.','Note isi page par rahega.','Awaaz browser service ko ja sakti hai. Aage badhein?','Please type karein.','Upar ka note select karke copy karein.']
+};
+const ids=['demo','title','intro','reset','readings','west','east','help','label','sample','voice','copy'];
+const labels=()=>text[$('lang').value];
+function render(){
+ const s=labels(),a=$('a').valueAsNumber,b=$('b').valueAsNumber;
+ document.documentElement.lang=$('lang').value==='mix'?'hi-Latn':$('lang').value;
+ ids.forEach((id,i)=>$(id).textContent=s[i]);
+ $('msg').textContent=s[18];
+ const ok=[a,b].every(v=>Number.isInteger(v)&&v>=0&&v<=100);
+ $('barA').style.width=(ok?a:0)+'%';$('barB').style.width=(ok?b:0)+'%';
+ $('copy').disabled=!ok;
+ const line=a===b?s[12]:s[13]+' · '+s[a<b?5:6]+'   /   '+s[14]+' '+Math.abs(a-b);
+ $('note').textContent=ok?[s[0],s[5]+' '+a+'   ·   '+s[6]+' '+b,line,$('obs').value.trim()].filter(Boolean).join('\n'):s[15];
+}
+let current=null;
+function stopVoice(){const last=current;current=null;if(last)last.abort();$('voice').disabled=false}
+$('lang').onchange=()=>{stopVoice();render()};
+for (const id of ['a','b','obs']) $(id).oninput=render;
+$('reset').onclick=()=>{stopVoice();$('a').value=62;$('b').value=37;$('obs').value='';render()};
+$('sample').onclick=()=>{$('obs').value=labels()[17];render()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('note').textContent);$('msg').textContent=labels()[16]}catch{$('msg').textContent=labels()[21]}};
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('voice').hidden=!Speech;
+$('voice').onclick=()=>{
+ if(current||!Speech||!confirm(labels()[19]))return;
+ const recog=new Speech();current=recog;$('voice').disabled=true;
+ recog.lang=({en:'en-IN',bho:'bho-IN',hi:'hi-IN',mix:'hi-IN'})[$('lang').value];
+ recog.onresult=e=>{if(current===recog){$('obs').value=[$('obs').value,e.results[0][0].transcript].join(' ').trim().slice(0,500);render()}};
+ recog.onerror=()=>{if(current===recog)$('msg').textContent=labels()[20]};
+ recog.onend=()=>{if(current===recog){current=null;$('voice').disabled=false}};
+ try{recog.start()}catch{recog.onerror();recog.onend()}
+};
+render();
+</script>
+</html>
