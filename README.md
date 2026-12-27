@@ -6,9 +6,9 @@
 
 ## OURROS AI · Android test
 
-[Download the test APK](https://ourros-ai.sani-bagri-1052.chatgpt.site/) · Android 8+ · इंटरनेट और लोकेशन ज़रूरी हैं।
+[Download the test APK](https://www.khetvaani.in/ourros-ai/) · Android 8+ · इंटरनेट और लोकेशन ज़रूरी हैं।
 
-Ask about irrigation or crop symptoms in your own language and optionally attach a crop photo. This test build uses online AI services. Avoid sharing personal details and verify advice before acting. Market listings are currently unavailable.
+Tap the microphone to dictate, review the text and send. Ask about irrigation or crop symptoms in your own language and optionally attach a crop photo. This test build uses online AI services. Avoid sharing personal details and verify advice before acting. Market listings are currently unavailable.
 
 ## Where the idea came from
 
