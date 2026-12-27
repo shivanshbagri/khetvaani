@@ -4,6 +4,12 @@
 
 [Website](https://www.khetvaani.in/) · [90-second presentation](https://www.khetvaani.in/#journey) · [हिंदी में देखें](https://www.khetvaani.in/hi/#journey) · [Field note demo](demo/field-note.html)
 
+## OURROS AI · Android test
+
+[Download the test APK](https://ourros-ai.sani-bagri-1052.chatgpt.site/) · Android 8+ · इंटरनेट और लोकेशन ज़रूरी हैं।
+
+Ask about irrigation or crop symptoms in your own language and optionally attach a crop photo. This test build uses online AI services. Avoid sharing personal details and verify advice before acting. Market listings are currently unavailable.
+
 ## Where the idea came from
 
 > बारिश तो पूरे खेत में हुई थी, फिर किस तरफ़ की मिट्टी पहले जाँचूँ?  
