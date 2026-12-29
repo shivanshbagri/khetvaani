@@ -41,7 +41,9 @@ const text={
 };
 const ids=['demo','title','intro','reset','readings','west','east','help','label','sample','voice','copy'];
 const labels=()=>text[$('lang').value];
+let revision=0;
 function render(){
+ revision++;
  const s=labels(),a=$('a').valueAsNumber,b=$('b').valueAsNumber;
  document.documentElement.lang=$('lang').value==='mix'?'hi-Latn':$('lang').value;
  ids.forEach((id,i)=>$(id).textContent=s[i]);
@@ -58,7 +60,17 @@ $('lang').onchange=()=>{stopVoice();render()};
 for (const id of ['a','b','obs']) $(id).oninput=render;
 $('reset').onclick=()=>{stopVoice();$('a').value=62;$('b').value=37;$('obs').value='';render()};
 $('sample').onclick=()=>{$('obs').value=labels()[17];render()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('note').textContent);$('msg').textContent=labels()[16]}catch{$('msg').textContent=labels()[21]}};
+$('copy').onclick=async()=>{
+ const request=++revision;
+ let message;
+ try{
+  await navigator.clipboard.writeText($('note').textContent);
+  message=labels()[16];
+ }catch{
+  message=labels()[21];
+ }
+ if(request===revision)$('msg').textContent=message;
+};
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 $('voice').hidden=!Speech;
 $('voice').onclick=()=>{
