@@ -1,5 +1,7 @@
 # Khetvaani Technologies
 
+[![Field note tests](https://github.com/shivanshbagri/khetvaani/actions/workflows/field-note.yml/badge.svg)](https://github.com/shivanshbagri/khetvaani/actions/workflows/field-note.yml)
+
 **Farm robotics and multilingual AI for Indian agriculture**
 
 [Website](https://www.khetvaani.in/) · [90-second presentation](https://www.khetvaani.in/#journey) · [हिंदी में देखें](https://www.khetvaani.in/hi/#journey) · [Field note demo](demo/field-note.html)
@@ -38,6 +40,21 @@ Download [field-note.html](https://github.com/shivanshbagri/khetvaani/raw/refs/h
 The two starting values, 62 and 37, are illustrative index points. The eastern plot reads 25 points lower. The demo shows a difference and records observations. It cannot determine irrigation needs. No account, live farm data, sensor or AI service is connected.
 
 Typing works offline. Dictation is optional, depends on browser language support and may send audio to the browser’s speech service after confirmation. The demo has no database. Copied notes remain on the device clipboard.
+
+<details>
+<summary><strong>Run the nine field note tests</strong></summary>
+
+From the repository root with Node.js 24 installed, run
+
+```sh
+node tests/field-note.test.mjs
+```
+
+The [test suite](tests/field-note.test.mjs) runs the demo’s inline JavaScript with simulated browser APIs. It checks both plot directions, equal readings, invalid input, four languages, clipboard failures and delayed callbacks. No packages, microphone or account are needed.
+
+For a manual browser check, enter 0 and 100, then switch to Hindi. The note should show **अंतर 100**. Clear either input and confirm that copying is disabled. Reset should restore 62 and 37. Actual microphone support and clipboard permissions depend on the browser.
+
+</details>
 
 ## From soil to sale
 
