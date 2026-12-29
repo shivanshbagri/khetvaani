@@ -4,11 +4,21 @@
 
 [Website](https://www.khetvaani.in/) · [90-second presentation](https://www.khetvaani.in/#journey) · [हिंदी में देखें](https://www.khetvaani.in/hi/#journey) · [Field note demo](demo/field-note.html)
 
-## OURROS AI · Android test
+## Try OURROS AI · Online test
 
-[Download the test APK](https://www.khetvaani.in/ourros-ai/) · Android 8+ · इंटरनेट और लोकेशन ज़रूरी हैं।
+[Open in browser](https://ourras-ai.sani-bagri-1052.chatgpt.site/chat) · [Android APK and installation](https://www.khetvaani.in/ourros-ai/) · [हिंदी गाइड](docs/ourros-hi.md)
 
-Tap the microphone to dictate, review the text and send. Ask about irrigation or crop symptoms in your own language and optionally attach a crop photo. This test build uses online AI services. Avoid sharing personal details and verify advice before acting. Market listings are currently unavailable.
+**Try asking** “My rice leaves are turning yellow in one corner of the field. What should I record before I speak to an agronomist?” Type or dictate your question, review it and optionally attach a crop photo.
+
+| Device | How to start |
+| --- | --- |
+| Android 8+ | Use the browser or get the test APK from Khetvaani. The download page lists the current version and SHA-256 checksum. |
+| iPhone or iPad | Open the browser app in Safari and choose Share → Add to Home Screen. |
+| Desktop | Use the browser directly or choose Install in Chrome if available. |
+
+**Before sending** · Internet and location access are required. Chats are saved on your phone. The service receives your question, recent conversation, location and any photo you select. Voice input may send audio online. Leave out personal details and verify advice with a local expert. Market listings are currently unavailable.
+
+For an offline exercise, [compare two sample readings](#try-a-field-comparison). For the classification prototype described as OURRAS AI, see the [technical notes](docs/ideation.md).
 
 ## Where the idea came from
 
@@ -39,4 +49,4 @@ Typing works offline. Dictation is optional, depends on browser language support
 
 For the complete 12-step story, open [From soil to sale](https://www.khetvaani.in/#journey) and choose **Expand**. The example farm, readings and order illustrate the idea. No commercial service or pricing is implied.
 
-[Read the design decisions and technology stack](docs/ideation.md) · [Shivansh’s GitHub](https://github.com/shivanshbagri) · [Company LinkedIn](https://www.linkedin.com/company/khetvaani-technologies/)
+[Read the design decisions and technology stack](docs/ideation.md) · [Shivansh’s GitHub](https://github.com/shivanshbagri) · [Founders](https://www.khetvaani.in/founders/) · [Company LinkedIn](https://www.linkedin.com/company/khetvaani-technologies/)
