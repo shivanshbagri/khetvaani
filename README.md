@@ -56,15 +56,6 @@ For a manual browser check, enter 0 and 100, then switch to Hindi. The note shou
 
 </details>
 
-## Field Rover · Soil sampling and seed placement
-
-[![Field Rover soil probe concept](demo/rover/soil.webp)](https://www.khetvaani.in/#rover)
-
-[Watch on the website](https://www.khetvaani.in/#rover) · [Soil clip](demo/rover/soil.mp4) · [Seed clip](demo/rover/seed.mp4) · [Website player source](demo/rover/rover.js)
-
-For offline playback, download and unzip the repository, then open `demo/rover/index.html`. The bilingual player uses native controls and waits for you to press play. The two animations illustrate a proposed workflow, not field trials. The original website player in `rover.js` switches between the same clips on the company site.
-
-
 ## From soil to sale
 
 [Follow the tomato crop in English and Hindi](docs/tomato.md) · What happens if the second grower can only deliver on Saturday?
