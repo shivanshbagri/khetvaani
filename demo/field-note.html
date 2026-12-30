@@ -9,7 +9,7 @@ main{width:min(940px,94%);margin:24px auto}header,section,footer,.row{display:fl
 header{padding:0 0 16px;border-bottom:1px solid #d7e0d5}strong{font-size:21px;letter-spacing:-.6px}
 em{color:#996311;font-style:normal}button,select,input,textarea{font:inherit;border:1px solid #cad4ca;border-radius:9px;padding:9px 12px;background:white;color:inherit}
 button,select{cursor:pointer;font-weight:600}button:hover{background:#fff2ce}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d68818}
-button:disabled{opacity:.6}h1{font:normal clamp(30px,4vw,45px)/1.22 Georgia,serif;margin:10px 0}h2{font-size:19px;margin:0}
+input[aria-invalid="true"]{border:2px dashed #a53320}button:disabled{opacity:.6}h1{font:normal clamp(30px,4vw,45px)/1.22 Georgia,serif;margin:10px 0}h2{font-size:19px;margin:0}
 small{display:block;color:#526b60;font-size:14px}section{padding:24px 0 20px}article{background:white;border:1px solid #dce3d9;border-radius:16px;padding:22px;min-width:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin:18px 0 12px}.field label{display:block;font-weight:600}.field input{width:94px;font-weight:650;text-align:center}
 .meter{height:11px;border-radius:5px;background:#ebf0e7;margin-top:9px;overflow:hidden}.meter div{background:#23856b;height:100%}#barA{background:#db942a}
@@ -22,8 +22,8 @@ textarea{width:100%;margin:14px 0 7px;resize:vertical;min-height:106px}#summary{
 <section><div><small id="demo"></small><h1 id="title"></h1><small id="intro"></small></div><button id="reset"></button></section>
 <div class="grid">
 <article><h2 id="readings"></h2>
-<div class="field"><div class="row"><label id="west" for="a"></label><input id="a" type="number" min="0" max="100" step="1" required value="62"></div><div class="meter"><div id="barA"></div></div></div>
-<div class="field"><div class="row"><label id="east" for="b"></label><input id="b" type="number" min="0" max="100" step="1" required value="37"></div><div class="meter"><div id="barB"></div></div></div>
+<div class="field"><div class="row"><label id="west" for="a"></label><input id="a" aria-describedby="help" type="number" min="0" max="100" step="1" required value="62"></div><div class="meter"><div id="barA"></div></div></div>
+<div class="field"><div class="row"><label id="east" for="b"></label><input id="b" aria-describedby="help" type="number" min="0" max="100" step="1" required value="37"></div><div class="meter"><div id="barB"></div></div></div>
 <small id="help"></small></article>
 <article><h2><label for="obs" id="label"></label></h2><textarea id="obs" rows="3" maxlength="500"></textarea><div class="row"><button id="sample"></button><button id="voice" hidden></button></div><small id="privacy"></small></article>
 </div>
@@ -48,7 +48,10 @@ function render(){
  document.documentElement.lang=$('lang').value==='mix'?'hi-Latn':$('lang').value;
  ids.forEach((id,i)=>$(id).textContent=s[i]);
  $('msg').textContent=s[18];
- const ok=[a,b].every(v=>Number.isInteger(v)&&v>=0&&v<=100);
+ const valid=v=>Number.isInteger(v)&&v>=0&&v<=100;
+ const ok=valid(a)&&valid(b);
+ $('a').ariaInvalid=String(!valid(a));
+ $('b').ariaInvalid=String(!valid(b));
  $('barA').style.width=(ok?a:0)+'%';$('barB').style.width=(ok?b:0)+'%';
  $('copy').disabled=!ok;
  const line=a===b?s[12]:s[13]+' · '+s[a<b?5:6]+'   /   '+s[14]+' '+Math.abs(a-b);

@@ -94,3 +94,16 @@ test('reset ignores late speech results', () => {
   assert.equal(ui.obs.value, '');
   assert.equal(ui.voice.disabled, false);
 });
+
+test('invalid readings identify the affected input and reset clears both states', () => {
+  const ui = openDemo();
+  for (const id of ['a', 'b']) {
+    ui[id].value = '';
+    ui[id].oninput();
+    assert.equal(ui[id].ariaInvalid, 'true');
+    assert.equal(ui[id === 'a' ? 'b' : 'a'].ariaInvalid, 'false');
+    ui.reset.onclick();
+    assert.equal(ui.a.ariaInvalid, 'false');
+    assert.equal(ui.b.ariaInvalid, 'false');
+  }
+});
